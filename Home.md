@@ -236,3 +236,18 @@ SSRPanel 定时任务每分钟运行一次，请耐心等待。
 
 `0 0 * * * /usr/sbin/ntpdate cn.pool.ntp.org `
 
+### 如果是linode、Vultr等VPS，注意关闭防火墙！
+
+CentOS 7.0默认使用的是firewall作为防火墙
+
+查看防火墙状态
+
+`firewall-cmd --state`
+
+停止firewall
+
+`systemctl stop firewalld.service`
+
+禁止firewall开机启动
+
+`systemctl disable firewalld.service `
