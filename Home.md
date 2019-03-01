@@ -113,7 +113,23 @@ SSRPanel 定时任务每分钟运行一次，请耐心等待。
 
 
 
+### 新增：为邮件队列安装supervisor守护
 
+`yum install python-setuptools`
+
+`easy_install supervisor`
+
+`echo_supervisord_conf > /etc/supervisord.conf`
+
+`sed -i '$a [program:ssrpanel]\ncommand=php /www/wwwroot/ssrpanel/artisan queue:work database --queue=default --timeout=60 --sleep=5 --tries=3\nuser = root\nautostart = true\nautorestart = true' /etc/supervisord.conf`
+
+`supervisord`
+
+`echo "/usr/bin/supervisord -c /etc/supervisord.conf" >> /etc/rc.local`
+
+`chmod +x /etc/rc.d/rc.local`
+
+注意：里面的ssrpanel更换成你自己的名称和路径
 
 ## 二、安装后端节点
 
