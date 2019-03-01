@@ -163,7 +163,7 @@ SSRPanel 定时任务每分钟运行一次，请耐心等待。
 
 `ldconfig`
 
-`第三步：安装shadowsocksr后端程序`
+第三步：安装shadowsocksr后端程序
 
 `cd /root`
 
